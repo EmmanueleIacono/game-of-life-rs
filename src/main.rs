@@ -14,7 +14,7 @@ fn seed_grid(grid_base: i32, mut grid: HashMap<String, i32>) -> HashMap<String, 
         grid.insert(format!("{}:{}", x, y + 1), 1);
         grid.insert(format!("{}:{}", x + 1, y), 1);
 
-        // "emptying" the neighboring cells
+        // "emptying" the neighboring cells and storing them in memory, too
         for coord in neighbor_coords(x, y) {
             if !grid.contains_key(&coord) {
                 grid.insert(coord, 0);
@@ -38,7 +38,19 @@ fn seed_grid(grid_base: i32, mut grid: HashMap<String, i32>) -> HashMap<String, 
 }
 
 fn neighbor_coords(x: i32, y: i32) -> Vec<String> {
-    todo!();
+    let mut coords: Vec<String> = vec![];
+    // horizontal neighbors
+    coords.push(format!("{}:{}", x + 1, y));
+    coords.push(format!("{}:{}", x - 1, y));
+    // vertical neighbors
+    coords.push(format!("{}:{}", x, y + 1));
+    coords.push(format!("{}:{}", x, y - 1));
+    // diagonal neighbors
+    coords.push(format!("{}:{}", x + 1, y + 1));
+    coords.push(format!("{}:{}", x + 1, y - 1));
+    coords.push(format!("{}:{}", x - 1, y - 1));
+    coords.push(format!("{}:{}", x - 1, y + 1));
+    return coords;
 }
 
 fn print(grid_base: i32, grid: HashMap<String, i32>) {
