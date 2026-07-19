@@ -1,5 +1,13 @@
 use rand::RngExt;
-use std::{collections::HashMap, thread, time::{self, Duration}};
+use std::{
+    collections::HashMap,
+    process::Command,
+    thread,
+    time::{
+        self,
+        Duration
+    }
+};
 
 fn seed_grid(grid_base: i32, mut grid: HashMap<String, i32>) -> HashMap<String, i32> {
     for _ in 0..35 { // this random seed runs 35 times
@@ -54,7 +62,20 @@ fn neighbor_coords(x: i32, y: i32) -> Vec<String> {
 }
 
 fn print(grid_base: i32, grid: &HashMap<String, i32>) {
-    todo!();
+    for y in 0..grid_base {
+        let mut points: Vec<String> = vec![];
+        for x in 0..grid_base {
+            let key: String = format!("{x}:{y}");
+            if !grid.contains_key(&key) || grid[&key] == 0 {
+                points.push(".".to_string());
+            } else {
+                points.push("#".to_string());
+            }
+        }
+
+        let line: String = points.join(" ");
+        println!("{line}");
+    }
 }
 
 fn main() {
@@ -118,7 +139,7 @@ fn main() {
         grid = new_grid.clone();
         generation += 1;
 
-        std::process::Command::new("clear").status().unwrap(); // clear the terminal at every new grid generation
+        Command::new("clear").status().unwrap(); // clear the terminal at every new grid generation
         print(grid_base, &grid);
 
         let total_population: i32 = new_grid.values().sum();
