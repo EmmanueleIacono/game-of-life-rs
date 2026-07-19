@@ -84,7 +84,7 @@ impl Grid {
             .count()
     }
 
-    pub fn seed_random(&mut self, seed_count: i32) {
+    pub fn seed_random(&mut self, seed_count: usize) {
         let mut rng = rand::rng();
 
         let width = self.width() as i32;

@@ -35,7 +35,7 @@ fn main() {
     .expect("Error setting Ctrl+C handler");
 
     let mut buf = String::new();
-    let mut generation: i32 = 0;
+    let mut generation: u64 = 0;
 
     loop {
         grid = grid.step();

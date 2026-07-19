@@ -13,7 +13,7 @@ pub struct Args {
 
     /// Number of random seed clusters
     #[arg(short, long, default_value_t = 35)]
-    pub seeds: i32,
+    pub seeds: usize,
 
     /// Delay between generation, in milliseconds
     #[arg(short, long, default_value_t = 100)]
