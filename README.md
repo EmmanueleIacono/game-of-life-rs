@@ -26,3 +26,24 @@ Every cell interacts with its eight immediate neighbors (*horizontal*, *vertical
 | **2. Survival** | A live cell with **2 or 3** live neighbors lives on to the next generation. |
 | **3. Overpopulation** | A live cell with **more than 3** live neighbors dies. |
 | **4. Reproduction** | A dead cell with **exactly 3** live neighbors becomes a live cell. |
+
+---
+
+## CLI Options
+
+The grid size, seed count, and simulation speed can be configured via command-line flags:
+
+| Flag | Short | Default | Description |
+|---|---|---|---|
+| `--width` | `-w` | `60` | Grid width, in cells |
+| `--height` | | `60` | Grid height, in cells |
+| `--seeds` | `-s` | `35` | Number of random seed clusters to place at startup |
+| `--delay-ms` | `-d` | `100` | Delay between generations, in milliseconds |
+
+**Example:**
+
+```sh
+cargo run -- --width 80 --height 40 --seeds 50 --delay-ms 50
+```
+
+Run `cargo run -- --help` for the full list of options.
