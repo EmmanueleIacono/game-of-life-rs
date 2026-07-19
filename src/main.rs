@@ -28,7 +28,7 @@ fn seed_grid(grid: &mut Grid, seed_count: i32) {
     }
 }
 
-fn print(grid: &Grid) {
+fn render(grid: &Grid) {
     for y in 0..grid.height() as i32 {
         let mut points: Vec<String> = vec![];
         for x in 0..grid.width() as i32 {
@@ -50,7 +50,7 @@ fn main() {
     let mut grid: Grid = Grid::new(grid_base, grid_base);
 
     seed_grid(&mut grid, 35);
-    print(&grid);
+    render(&grid);
 
     let mut generation: i32 = 0;
     loop {
@@ -59,7 +59,7 @@ fn main() {
 
         // clear the terminal at every new grid generation
         print!("{esc}[2J{esc}[1;1H", esc = 27 as char); // OS-agnostic clear command
-        print(&grid);
+        render(&grid);
 
         println!("Generation: {generation}");
         println!("Population: {}", grid.population());
