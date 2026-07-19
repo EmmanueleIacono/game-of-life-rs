@@ -1,3 +1,5 @@
+use rand::RngExt;
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Cell {
     Alive,
@@ -80,5 +82,25 @@ impl Grid {
             .iter()
             .filter(|&&c| c == Cell::Alive)
             .count()
+    }
+
+    pub fn seed_random(&mut self, seed_count: i32) {
+        let mut rng = rand::rng();
+
+        let width = self.width() as i32;
+        let height = self.height() as i32;
+
+        for _ in 0..seed_count {
+            // seeding within the "inner two quarters" of the grid
+            let x: i32 = rng.random_range((width / 4)..(width - (width / 4)));
+            let y: i32 = rng.random_range((height / 4)..(height - (height / 4)));
+
+            // seeding small 2x2 "corner" shapes
+            // 1 1
+            // 1 0
+            self.set(x as usize, y as usize, Cell::Alive);
+            self.set(x as usize, (y + 1) as usize, Cell::Alive);
+            self.set((x + 1) as usize, y as usize, Cell::Alive);
+        }
     }
 }

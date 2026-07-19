@@ -4,7 +4,6 @@ mod render;
 
 use clap::Parser;
 use ctrlc::set_handler;
-use rand::RngExt;
 use std::{
     process,
     thread,
@@ -12,10 +11,7 @@ use std::{
 };
 
 use cli::Args;
-use grid::{
-    Cell,
-    Grid
-};
+use grid::Grid;
 use render::{
     init_screen,
     render
@@ -23,29 +19,11 @@ use render::{
 
 use crate::render::restore_screen;
 
-fn seed_grid(grid: &mut Grid, seed_count: i32) {
-    let width = grid.width() as i32;
-    let height = grid.height() as i32;
-
-    for _ in 0..seed_count {
-        // seeding within the "inner two quarters" of the grid
-        let x: i32 = rand::rng().random_range((width / 4)..(width - (width / 4)));
-        let y: i32 = rand::rng().random_range((height / 4)..(height - (height / 4)));
-
-        // seeding small 2x2 "corner" shapes
-        // 1 1
-        // 1 0
-        grid.set(x as usize, y as usize, Cell::Alive);
-        grid.set(x as usize, (y + 1) as usize, Cell::Alive);
-        grid.set((x + 1) as usize, y as usize, Cell::Alive);
-    }
-}
-
 fn main() {
     let args = Args::parse();
 
     let mut grid: Grid = Grid::new(args.width, args.height);
-    seed_grid(&mut grid, args.seeds);
+    grid.seed_random(args.seeds);
 
     init_screen();
 
