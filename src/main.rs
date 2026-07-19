@@ -11,7 +11,10 @@ use grid::{
     Cell,
     Grid
 };
-use render::render;
+use render::{
+    clear_screen,
+    render
+};
 
 fn seed_grid(grid: &mut Grid, seed_count: i32) {
     let width = grid.width() as i32;
@@ -44,7 +47,7 @@ fn main() {
         generation += 1;
 
         // clear the terminal at every new grid generation
-        print!("{esc}[2J{esc}[1;1H", esc = 27 as char); // OS-agnostic clear command
+        clear_screen();
         render(&grid);
 
         println!("Generation: {generation}");
