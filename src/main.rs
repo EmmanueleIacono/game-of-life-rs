@@ -3,8 +3,10 @@ mod grid;
 mod render;
 
 use clap::Parser;
+use ctrlc::set_handler;
 use rand::RngExt;
 use std::{
+    process,
     thread,
     time::Duration
 };
@@ -15,9 +17,11 @@ use grid::{
     Grid
 };
 use render::{
-    clear_screen,
+    init_screen,
     render
 };
+
+use crate::render::restore_screen;
 
 fn seed_grid(grid: &mut Grid, seed_count: i32) {
     let width = grid.width() as i32;
@@ -41,18 +45,25 @@ fn main() {
     let args = Args::parse();
 
     let mut grid: Grid = Grid::new(args.width, args.height);
-
     seed_grid(&mut grid, args.seeds);
-    render(&grid);
 
+    init_screen();
+
+    // setting up the Ctrl+C handler
+    set_handler(move || {
+        restore_screen(); // clean up the terminal screen
+        process::exit(0); // explicitly exit the program successfully (status code 0)
+    })
+    .expect("Error setting Ctrl+C handler");
+
+    let mut buf = String::new();
     let mut generation: i32 = 0;
+
     loop {
         grid = grid.step();
         generation += 1;
 
-        // clear the terminal at every new grid generation
-        clear_screen();
-        render(&grid);
+        render(&grid, &mut buf);
 
         println!("Generation: {generation}");
         println!("Population: {}", grid.population());
