@@ -1,7 +1,6 @@
 use rand::RngExt;
 use std::{
     collections::HashMap,
-    process::Command,
     thread,
     time::{
         self,
@@ -139,7 +138,8 @@ fn main() {
         grid = new_grid.clone();
         generation += 1;
 
-        Command::new("clear").status().unwrap(); // clear the terminal at every new grid generation
+        // clear the terminal at every new grid generation
+        print!("{esc}[2J{esc}[1;1H", esc = 27 as char); // OS-agnostic clear command
         print(grid_base, &grid);
 
         let total_population: i32 = new_grid.values().sum();
