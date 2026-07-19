@@ -1,5 +1,5 @@
-use rand::{Rng, RngExt};
-use std::collections::HashMap;
+use rand::RngExt;
+use std::{collections::HashMap, thread, time::{self, Duration}};
 
 fn seed_grid(grid_base: i32, mut grid: HashMap<String, i32>) -> HashMap<String, i32> {
     for _ in 0..35 { // this random seed runs 35 times
@@ -53,7 +53,7 @@ fn neighbor_coords(x: i32, y: i32) -> Vec<String> {
     return coords;
 }
 
-fn print(grid_base: i32, grid: HashMap<String, i32>) {
+fn print(grid_base: i32, grid: &HashMap<String, i32>) {
     todo!();
 }
 
@@ -63,8 +63,70 @@ fn main() {
 
     grid = seed_grid(grid_base, grid);
 
-    print(grid_base, grid);
+    print(grid_base, &grid);
 
     let mut generation: i32 = 0;
-    loop {}
+    loop {
+        let mut new_grid: HashMap<String, i32> = Default::default();
+        let keys: Vec<&String> = grid.keys().collect();
+
+        for key in keys {
+            let val: i32 = grid[key];
+            let xy: Vec<i32> = key
+                .split(":")
+                .map(
+                    |k| k
+                        .to_string()
+                        .parse::<i32>()
+                        .unwrap()
+                    )
+                .collect();
+            let (x, y) = (xy[0], xy[1]);
+            let mut population: i32 = 0;
+            let nb_coords: Vec<String> = neighbor_coords(x, y);
+            for coord in &nb_coords {
+                if grid.contains_key(coord) {
+                    population += grid[coord]; // sum of all "alive" (1) neighboring cells
+                }
+            }
+
+            // rule #2
+            if val == 1 && (population == 2 || population == 3) {
+                new_grid.insert(key.clone(), 1);
+                for coord in &nb_coords {
+                    if !new_grid.contains_key(coord) {
+                        new_grid.insert(coord.clone(), 0);
+                    }
+                }
+            }
+
+            // rule #4
+            if val == 0 && population == 3 {
+                new_grid.insert(key.clone(), 1);
+                for coord in &nb_coords {
+                    if !new_grid.contains_key(coord) {
+                        new_grid.insert(coord.clone(), 0);
+                    }
+                }
+            }
+
+            // rules #1 & #3 do not need to be implemented:
+            // all cells for the next generation are dead by default;
+            // we only calculate those that need to be alive (rules #2 & #4)
+        }
+
+        grid = new_grid.clone();
+        generation += 1;
+
+        std::process::Command::new("clear").status().unwrap(); // clear the terminal at every new grid generation
+        print(grid_base, &grid);
+
+        let total_population: i32 = new_grid.values().sum();
+        println!("Generation: {generation}");
+        println!("Population: {total_population}");
+
+        // time delay until next generation print
+        let millis: Duration = time::Duration::from_millis(100);
+        thread::sleep(millis);
+    }
 }
