@@ -26,7 +26,7 @@ impl Grid {
     pub fn get(&self, x: i32, y: i32) -> Cell {
         // "toroidal" wraparound, so patterns don't just die at the edges
         let x = x.rem_euclid(self.width as i32) as usize;
-        let y = y.rem_euclid(self.width as i32) as usize;
+        let y = y.rem_euclid(self.height as i32) as usize;
 
         self.cells[y * self.width + x]
     }

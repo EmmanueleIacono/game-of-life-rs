@@ -1,12 +1,15 @@
+mod cli;
 mod grid;
 mod render;
 
+use clap::Parser;
 use rand::RngExt;
 use std::{
     thread,
     time::Duration
 };
 
+use cli::Args;
 use grid::{
     Cell,
     Grid
@@ -35,10 +38,11 @@ fn seed_grid(grid: &mut Grid, seed_count: i32) {
 }
 
 fn main() {
-    let grid_base: usize = 60;
-    let mut grid: Grid = Grid::new(grid_base, grid_base);
+    let args = Args::parse();
 
-    seed_grid(&mut grid, 35);
+    let mut grid: Grid = Grid::new(args.width, args.height);
+
+    seed_grid(&mut grid, args.seeds);
     render(&grid);
 
     let mut generation: i32 = 0;
@@ -54,7 +58,7 @@ fn main() {
         println!("Population: {}", grid.population());
 
         // time delay until next generation print
-        let millis: Duration = Duration::from_millis(100);
+        let millis: Duration = Duration::from_millis(args.delay_ms);
         thread::sleep(millis);
     }
 }
